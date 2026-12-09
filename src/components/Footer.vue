@@ -1,5 +1,7 @@
 <script setup>
     import { Github, Linkedin, Mail } from 'lucide-vue-next';
+    import { RouterLink } from 'vue-router';
+    import BrandMark from './BrandMark.vue';
     const year = new Date().getFullYear();
 </script>
 
@@ -7,7 +9,7 @@
     <footer class="site-footer">
         <div class="footer-inner">
             <div class="footer-brand">
-                <span class="footer-logo">EP</span>
+                <RouterLink to="/" class="footer-logo" aria-label="Inicio"><BrandMark :size="30" /></RouterLink>
                 <span class="footer-tag">Edgar Pech · Full Stack Developer</span>
             </div>
             <div class="footer-socials">
@@ -54,13 +56,8 @@
     }
 
     .footer-logo {
-        font-family: var(--font-mono);
-        font-weight: 600;
-        color: var(--text-primary);
-        font-size: 0.875rem;
-        padding: 0.25rem 0.5rem;
-        border: 1px solid var(--border-soft);
-        border-radius: 0.375rem;
+        display: inline-flex;
+        border-radius: 0.5rem;
     }
 
     .footer-tag {
