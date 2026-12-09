@@ -3,8 +3,7 @@
 </template>
 
 <style scoped>
-    /* Fondo estático: un brillo cálido muy tenue + grano de papel.
-       Sin blobs animados ni blur → cero coste de GPU en scroll. */
+    /* Fondo estático (sin animaciones ni blur) para no costar GPU */
     .backdrop {
         position: fixed;
         inset: 0;

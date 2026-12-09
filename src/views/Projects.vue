@@ -8,7 +8,7 @@
         {
             title: "Construcciones Luna",
             image: "/logos/projects/construccionesluna.webp",
-            imageBg: "light", // logo con texto oscuro
+            imageBg: "light",
             url: "https://construccionesluna.netlify.app/",
             description: "Sitio web personalizado para un ingeniero eléctrico, especializado en diseño y construcción.",
             workType: "Freelance",
@@ -111,7 +111,6 @@
             </div>
         </section>
 
-        <!-- Modal (teleport para escapar del stacking context) -->
         <Teleport to="body">
             <Transition name="modal">
                 <div v-if="selectedProject !== null" class="modal-overlay" @click.self="closeProject">
@@ -168,7 +167,6 @@
 </template>
 
 <style scoped>
-    /* Entrance animation (pure CSS, runs once on mount) */
     @keyframes revealUp {
         from {
             opacity: 0;
@@ -203,7 +201,7 @@
 
     @media (max-width: 639px) {
         .projects {
-            padding-top: 4rem; /* deja libre la zona del botón flotante */
+            padding-top: 4rem; /* espacio para el botón flotante */
             padding-bottom: 4.5rem;
         }
 
@@ -382,7 +380,6 @@
         align-self: center;
     }
 
-    /* Modal */
     .modal-overlay {
         position: fixed;
         inset: 0;
@@ -512,7 +509,6 @@
         gap: 0.375rem;
     }
 
-    /* Modal scrollbar */
     .modal-card::-webkit-scrollbar {
         width: 4px;
     }
@@ -526,7 +522,6 @@
         border-radius: 3px;
     }
 
-    /* Modal transition */
     .modal-enter-active,
     .modal-leave-active {
         transition: opacity 0.3s ease;

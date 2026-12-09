@@ -5,7 +5,7 @@ const routes = [
     { path: '/', component: Home },
     { path: '/proyectos', component: () => import('../views/Projects.vue') },
     { path: '/sobre-mi', component: () => import('../views/About.vue') },
-    // El CV ahora vive dentro de "Sobre mí"; se conserva la URL antigua.
+    // URL antigua: el CV está en "Sobre mí".
     { path: '/cv', redirect: '/sobre-mi' },
     { path: '/contacto', component: () => import('../views/Contact.vue') },
     { path: '/:pathMatch(.*)*', redirect: '/' },

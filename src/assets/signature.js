@@ -1,5 +1,4 @@
-// Firma "Edgar Pech" en Sacramento (Google Fonts, licencia OFL),
-// convertida a trazos SVG: una ruta por letra para animar la escritura.
+// "Edgar Pech" en la fuente Sacramento (licencia OFL), una ruta SVG por letra
 export const signatureViewBox = '0.9 -75.9 428.1 130.9';
 
 export const signatureGlyphs = [

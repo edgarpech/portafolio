@@ -1,6 +1,5 @@
 <template>
     <nav class="navbar" aria-label="Principal">
-        <!-- Escritorio: barra tipo píldora (oculta en móvil) -->
         <div class="navbar-inner">
             <router-link v-for="link in links" :key="link.path" :to="link.path" class="nav-link"
                 :class="{ 'nav-active': isActive(link.path) }">
@@ -9,13 +8,13 @@
             </router-link>
         </div>
 
-        <!-- Móvil: zonas de destino visibles mientras se arrastra el FAB -->
+        <!-- Móvil: esquinas destino visibles mientras se arrastra el botón -->
         <div class="drop-zones" :class="{ 'is-visible': isDragging }" aria-hidden="true">
             <span v-for="c in VALID" :key="c"
                 class="drop-zone" :class="['dz-' + c, { 'is-target': targetCorner === c }]"></span>
         </div>
 
-        <!-- Móvil: FAB (oculto en escritorio) -->
+        <!-- Móvil: botón flotante -->
         <div class="fab-cluster"
             ref="fabClusterRef"
             :class="[
@@ -31,7 +30,6 @@
                 @click="onTriggerClick"
                 @pointerdown="onPointerDown"
                 @contextmenu.prevent>
-                <!-- Anillo que se llena mientras se mantiene presionado -->
                 <svg class="fab-ring" viewBox="0 0 56 56" aria-hidden="true">
                     <circle cx="28" cy="28" r="26" />
                 </svg>
@@ -42,7 +40,7 @@
                     <X :size="20" :stroke-width="2.25" />
                 </span>
 
-                <!-- Coachmark: solo hasta que el usuario lo mueva una vez -->
+                <!-- Aviso que se muestra hasta que el usuario lo mueva una vez -->
                 <Transition name="tip">
                     <span v-if="showTip" class="fab-tip" role="status">
                         <Move :size="13" :stroke-width="2" />
@@ -97,7 +95,7 @@
 
     const closeMenu = () => { isOpen.value = false; };
 
-    /* ---------- FAB: mantener presionado → arrastrar → soltar en una esquina ---------- */
+    // Botón flotante: mantener presionado, arrastrar y soltar en una esquina
     const CORNER_KEY = 'fab-corner';
     const MOVED_KEY = 'fab-moved';
     const VALID = ['tl', 'tr', 'bl', 'br'];
@@ -109,7 +107,7 @@
     const isPressing = ref(false);
     const isDragging = ref(false);
     const showTip = ref(false);
-    const isReady = ref(false); // activa la transición de esquina solo después de la carga
+    const isReady = ref(false); // evita animar la esquina guardada al cargar
 
     let pressTimer = null;
     let tipTimers = [];
@@ -118,7 +116,7 @@
 
     const storage = {
         get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
-        set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* ignore */ } },
+        set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* sin storage */ } },
     };
 
     const cornerAt = (x, y) =>
@@ -170,7 +168,7 @@
 
     const onPointerMove = (e) => {
         if (!isDragging.value) {
-            // Si el dedo se mueve antes de tiempo, era un scroll/tap: cancelar
+            // Se movió antes de tiempo: era scroll, no un arrastre
             if (Math.abs(e.clientX - startX) > 8 || Math.abs(e.clientY - startY) > 8) cancelPress();
             return;
         }
@@ -189,7 +187,7 @@
 
         const el = fabClusterRef.value;
         if (el) {
-            // Quitar el transform del arrastre sin animar; la transición CSS anima el "snap"
+            // Quitar el arrastre sin animar; el CSS anima el ajuste a la esquina
             el.style.transition = 'none';
             el.style.transform = '';
             el.style.willChange = '';
@@ -225,11 +223,9 @@
     onMounted(() => {
         const saved = storage.get(CORNER_KEY);
         if (saved && VALID.includes(saved)) corner.value = saved;
-        // Espera dos cuadros: la esquina guardada ya está pintada y no se anima desde la por defecto
         requestAnimationFrame(() => requestAnimationFrame(() => { isReady.value = true; }));
         document.addEventListener('keydown', handleEsc);
 
-        // Coachmark en móvil hasta que el usuario haya movido el botón una vez
         const isMobile = window.matchMedia('(max-width: 639px)').matches;
         if (isMobile && !storage.get(MOVED_KEY)) {
             tipTimers.push(setTimeout(() => { showTip.value = true; }, 1800));
@@ -306,9 +302,7 @@
         display: none;
     }
 
-    /* ============================================
-       Móvil: FAB arrastrable a cualquiera de las 4 esquinas
-    ============================================ */
+    /* Móvil: botón flotante */
     @media (max-width: 639px) {
         .navbar {
             top: auto;
@@ -335,7 +329,6 @@
             z-index: 60;
         }
 
-        /* El "snap" animado a una esquina solo aplica tras la carga (al arrastrar) */
         .fab-cluster.is-ready {
             transition: top 0.4s var(--spring), bottom 0.4s var(--spring),
                         left 0.4s var(--spring), right 0.4s var(--spring);
@@ -350,7 +343,6 @@
         .fab-corner-br { bottom: var(--fab-edge-y-bottom); right: var(--fab-edge); align-items: flex-end; flex-direction: column-reverse; }
         .fab-corner-bl { bottom: var(--fab-edge-y-bottom); left: var(--fab-edge); align-items: flex-start; flex-direction: column-reverse; }
 
-        /* Fondo atenuado con el menú abierto */
         .fab-cluster::before {
             content: '';
             position: fixed;
@@ -366,7 +358,6 @@
             opacity: 1;
         }
 
-        /* ---------- Zonas de destino ---------- */
         .drop-zones {
             display: block;
             position: fixed;
@@ -409,7 +400,6 @@
         .dz-bl { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 52px); left: max(14px, env(safe-area-inset-left)); }
         .dz-br { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 52px); right: max(14px, env(safe-area-inset-right)); }
 
-        /* ---------- Botón ---------- */
         .fab-trigger {
             position: relative;
             width: 48px;
@@ -426,8 +416,7 @@
             transition: transform 0.3s var(--spring), background 0.25s ease;
             -webkit-tap-highlight-color: transparent;
             touch-action: none;
-            /* Siempre en su propia capa y en píxeles enteros: el ícono no "brinca"
-               1px al empezar/terminar la animación de presión */
+            /* Capa propia + posiciones enteras: el ícono no brinca 1px al presionar */
             will-change: transform;
             user-select: none;
             -webkit-user-select: none;
@@ -456,7 +445,6 @@
             line-height: 0;
         }
 
-        /* Anillo de progreso del "mantener presionado" */
         .fab-ring {
             position: absolute;
             inset: -4px;
@@ -474,19 +462,16 @@
             stroke-dasharray: 163.4;
             stroke-dashoffset: 163.4;
             opacity: 0;
-            /* al soltar desaparece al instante: sin arco que se recoja */
             transition: none;
         }
 
-        /* Solo se dibuja si se mantiene presionado: espera 150 ms (un toque normal
-           dura menos) y termina justo a los 450 ms, cuando empieza el arrastre. */
+        /* Aparece tras 150 ms (un toque dura menos) y se llena a los 450 ms, cuando inicia el arrastre */
         .fab-cluster.is-pressing .fab-ring circle {
             opacity: 1;
             stroke-dashoffset: 0;
             transition: stroke-dashoffset 0.3s linear 0.15s, opacity 0.05s linear 0.15s;
         }
 
-        /* ---------- Coachmark ---------- */
         .fab-tip {
             position: absolute;
             top: 50%;
@@ -521,19 +506,24 @@
         .tip-enter-active, .tip-leave-active { transition: opacity 0.25s ease; }
         .tip-enter-from, .tip-leave-to { opacity: 0; }
 
-        /* ---------- Menú desplegable ---------- */
+        /* Fuera del flujo: el contenedor mide solo el botón (evita CLS al cargar la fuente) */
         .fab-stack {
             list-style: none;
             margin: 0;
             padding: 0;
+            position: absolute;
             display: flex;
             flex-direction: inherit;
             align-items: inherit;
             gap: 0.45rem;
+            width: max-content;
         }
 
-        /* Los ítems solo cambian de opacidad, todos a la vez: sin desplazamiento
-           ni escala, así nada parece "reacomodarse" al abrir o cerrar. */
+        .fab-corner-tr .fab-stack { top: calc(100% + 0.55rem); right: 0; }
+        .fab-corner-tl .fab-stack { top: calc(100% + 0.55rem); left: 0; }
+        .fab-corner-br .fab-stack { bottom: calc(100% + 0.55rem); right: 0; }
+        .fab-corner-bl .fab-stack { bottom: calc(100% + 0.55rem); left: 0; }
+
         .fab-item {
             opacity: 0;
             pointer-events: none;

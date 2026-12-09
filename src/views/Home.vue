@@ -35,8 +35,7 @@
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
         ctx = gsap.context(() => {
-            // La firma se escribe letra por letra: primero el trazo y, detrás, la tinta (relleno).
-            // Cada letra tarda según su largo, como al escribir a mano.
+            // La firma se escribe letra por letra: primero el trazo y después el relleno
             const glyphs = gsap.utils.toArray('.glyph');
             const lengths = glyphs.map((g) => g.getTotalLength());
             const longest = Math.max(...lengths);
@@ -47,8 +46,7 @@
                 const len = lengths[i];
                 const dur = 0.3 + (len / longest) * 0.6;
                 if (signatureGlyphs[i].ch === 'P') at += 0.2; // pausa entre nombre y apellido
-                // hueco 2× el largo + offset extra: getTotalLength() mide un poco menos de lo que
-                // el navegador dibuja y, sin margen, asomaba la punta del trazo como un punto.
+                // Con margen: getTotalLength() mide de menos y asomaba un punto
                 gsap.set(g, { strokeDasharray: `${len + 2} ${len * 2}`, strokeDashoffset: len + 2, fillOpacity: 0, visibility: 'hidden' });
                 tl.set(g, { visibility: 'visible' }, at)
                   .to(g, { strokeDashoffset: 0, duration: dur, ease: 'power1.inOut' }, at)
@@ -58,7 +56,6 @@
             tl.set(glyphs, { clearProps: 'strokeDasharray,strokeDashoffset,fillOpacity,visibility' });
         }, root.value);
 
-        // Frase rotativa con efecto scramble
         let cur = 0;
         intervalId = setInterval(() => {
             cur = (cur + 1) % blurbs.length;
@@ -94,7 +91,7 @@
                     </svg>
                 </h1>
 
-                <!-- Todas las frases ocupan la misma celda: el alto queda fijo en el de la más larga -->
+                <!-- El alto se fija con la frase más larga -->
                 <p class="tagline">
                     <span v-for="b in blurbs" :key="b" class="tagline-sizer" aria-hidden="true">{{ b }}</span>
                     <span ref="tagline" class="tagline-text">{{ blurbs[0] }}</span>
@@ -162,7 +159,7 @@
         display: flex;
         align-items: flex-start;
         justify-content: center;
-        padding: 4rem 1rem 4.5rem; /* en móvil deja libre la zona del botón flotante */
+        padding: 4rem 1rem 4.5rem; /* espacio para el botón flotante */
     }
 
     .hero-container {
@@ -175,7 +172,6 @@
         gap: 1rem;
     }
 
-    /* ---------- Firma ---------- */
     .signature {
         width: 100%;
         max-width: 28rem;
@@ -190,12 +186,11 @@
         overflow: visible;
     }
 
-    /* El trazo engrosa un poco la fuente monolineal para que tenga presencia */
     .glyph {
         fill: var(--text-primary);
         stroke: var(--text-primary);
         stroke-width: 1.1;
-        stroke-linecap: butt; /* evita puntos sueltos mientras el trazo aún no empieza */
+        stroke-linecap: butt;
         stroke-linejoin: round;
     }
 
@@ -203,7 +198,6 @@
         .reveal { animation: none; opacity: 1; }
     }
 
-    /* ---------- Texto ---------- */
     .tagline {
         font-family: var(--font-mono);
         font-size: 0.875rem;
@@ -222,13 +216,12 @@
         position: relative;
     }
 
-    /* Las frases invisibles fijan el alto (el de la más larga) */
     .tagline-sizer {
         grid-area: 1 / 1;
         visibility: hidden;
     }
 
-    /* La frase visible flota encima: aunque el scramble ocupe otra línea, no empuja el layout */
+    /* Flota encima para que el scramble no empuje el contenido */
     .tagline-text {
         position: absolute;
         inset: 0;
@@ -256,7 +249,6 @@
         font-size: 0.8125rem;
     }
 
-    /* ---------- Highlights ---------- */
     .highlights {
         list-style: none;
         padding: 0;
@@ -315,7 +307,6 @@
         font-family: var(--font-mono);
     }
 
-    /* ---------- Stats ---------- */
     .stats {
         display: flex;
         gap: 1rem;
@@ -397,7 +388,7 @@
         }
     }
 
-    /* Pantallas de escritorio bajas: compactar para evitar scroll */
+    /* Pantallas bajas: compactar para evitar scroll */
     @media (min-width: 640px) and (max-height: 820px) {
         .hero { padding-top: 4.5rem; padding-bottom: 1.5rem; }
         .hero-container { gap: 0.9rem; }

@@ -8,7 +8,6 @@
     const errorMsg = ref('');
     const btnLabel = ref('Enviar mensaje');
 
-    // Refs de la animación "carta al buzón"
     const wrapperRef = ref(null);
     const btnRef = ref(null);
     const inboxRef = ref(null);
@@ -19,9 +18,9 @@
     const trailMaskRef = ref(null);
 
     const PAPER = '#f2eee8';
-    const SHADES = ['#cfc7bb', '#a99f92', PAPER, '#ddd6cb']; // ala inferior, quilla, ala superior, pliegue
-    const FLAP_OPEN = -1.5;   // y del vértice de la solapa abierta (sobresale del sobre)
-    const FLAP_CLOSED = 14.5; // y del vértice de la solapa cerrada (la "V" del ícono de correo)
+    const SHADES = ['#cfc7bb', '#a99f92', PAPER, '#ddd6cb']; // tono de cada cara del avión
+    const FLAP_OPEN = -1.5;   // altura del vértice de la solapa
+    const FLAP_CLOSED = 14.5;
 
     const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -31,7 +30,6 @@
     onMounted(() => { ctx = gsap.context(() => {}, wrapperRef.value); });
     onUnmounted(() => ctx?.revert());
 
-    /* ---------- Validación y envío ---------- */
     const FORMSPREE_ERRORS = {
         "Can't send an empty form": 'El formulario no puede estar vacío.',
         'Please include an email address': 'Por favor incluye un correo válido.',
@@ -76,22 +74,20 @@
         }
     };
 
-    /* ---------- Avión de papel ---------- */
-    // 4 triángulos que pasan de hoja cuadrada → pliegue → avión (nariz a la derecha)
+    // Avión de papel: 4 triángulos que pasan de hoja → pliegue → avión
     const shapesFor = (h) => [
         [[-h, -h, h, -h, 0, 0], [h, -h, h, h, 0, 0], [h, h, -h, h, 0, 0], [-h, h, -h, -h, 0, 0]],
         [[-h * 0.9, -h * 0.75, h * 0.3, -h * 0.3, 0, 0], [h * 0.3, -h * 0.3, h, 0, 0, 0], [h, 0, h * 0.3, h * 0.3, 0, 0], [h * 0.3, h * 0.3, -h * 0.9, h * 0.75, 0, 0]],
         [[-16, 9, 18, 0, -6, 0], [-6, 0, 18, 0, -9, 6], [-16, -11, 18, 0, -6, 0], [-16, -11, -6, 0, -11, -2]].map((t) => t.map((v) => v * 1.3)),
     ];
 
-    // Posición del centro de un elemento relativa a la tarjeta del formulario
     const rel = (el) => {
         const r = el.getBoundingClientRect();
         const w = wrapperRef.value.getBoundingClientRect();
         return { x: r.left - w.left + r.width / 2, y: r.top - w.top + r.height / 2 };
     };
 
-    // Ruta de vuelo: despega, hace un rizo y entra al sobre desde abajo a la izquierda
+    // Ruta: despega, hace un rizo y entra al sobre
     const flightPath = (S, E) => {
         const dx = E.x - S.x;
         const h = Math.abs(E.y - S.y);
@@ -124,7 +120,6 @@
             let L = 1;
 
             const render = () => {
-                // forma: interpolación hoja → pliegue → avión
                 const seg = st.k < 1 ? 0 : 1;
                 const t = st.k - seg;
                 pieces.forEach((poly, i) => {
@@ -133,7 +128,6 @@
                     poly.setAttribute('points', a.map((v, j) => (v + (b[j] - v) * t).toFixed(2)).join(' '));
                     poly.setAttribute('fill', gsap.utils.interpolate(PAPER, SHADES[i], st.k / 2));
                 });
-                // posición y orientación sobre la ruta
                 let x = S.x, y = S.y, angle = 0;
                 if (st.p > 0) {
                     const l = st.p * L;
@@ -152,9 +146,8 @@
 
             const tl = gsap.timeline({ onUpdate: render, onComplete: resolve });
             tl.to(btnText, { autoAlpha: 0, duration: 0.15 })
-              // 1) el botón se encoge a un cuadrado de papel
               .to(btn, { width: side, minWidth: 0, backgroundColor: PAPER, borderColor: PAPER, borderRadius: 4, duration: 0.35, ease: 'power3.inOut' }, '<0.05')
-              // 2) relevo: el botón se oculta y aparece la hoja en la capa de vuelo, en el mismo lugar
+              // el botón se cambia por la hoja de la capa de vuelo, en el mismo lugar
               .add(() => {
                   S = rel(btn);
                   const E = rel(inboxRef.value);
@@ -168,15 +161,11 @@
                   st.opacity = 1;
                   render();
               })
-              // 3) se dobla: hoja → pliegue → avión
               .to(st, { k: 1, duration: 0.22, ease: 'power2.in' })
               .to(st, { k: 2, duration: 0.3, ease: 'back.out(1.6)' })
-              // 4) despega, hace el rizo y vuela al sobre
               .to(st, { p: 1, duration: 1.7, ease: 'power1.inOut' }, '+=0.08')
-              // el sobre se abre cuando el avión se acerca
               .to(st, { flap: FLAP_OPEN, duration: 0.3, ease: 'power2.out' }, '<1.1')
               .to(inboxRef.value, { color: cssVar('--text-primary'), duration: 0.3 }, '<')
-              // 5) entra al sobre, la solapa se cierra y el sobre rebota
               .to(st, { scale: 0.2, opacity: 0, duration: 0.18, ease: 'power2.in' }, '>0.3')
               .to(st, { flap: FLAP_CLOSED, duration: 0.25, ease: 'power2.in' }, '<0.05')
               .to(inboxRef.value, { color: cssVar('--accent'), duration: 0.2 }, '<')
@@ -185,7 +174,7 @@
         });
     });
 
-    // El botón reaparece "desdoblándose": de cuadrado de papel a botón completo
+    // El botón reaparece desdoblándose: de hoja a botón
     const unfold = (label) => new Promise((resolve) => {
         btnLabel.value = label;
         const btn = btnRef.value;
@@ -213,7 +202,6 @@
         });
     };
 
-    /* ---------- Flujo ---------- */
     const handleSubmit = async () => {
         if (status.value === 'sending') return;
 
@@ -229,7 +217,6 @@
         const animate = !prefersReducedMotion();
         if (!animate) btnLabel.value = 'Enviando…';
 
-        // la petición corre en paralelo con el vuelo
         const [result] = await Promise.all([send(), animate ? flyPlane() : Promise.resolve()]);
 
         if (result.ok) {
@@ -260,7 +247,6 @@
         }
     };
 
-    // "Enviar otro": vuelve el formulario y el botón se desdobla
     const again = () => {
         errorMsg.value = '';
         btnLabel.value = 'Enviar mensaje';
@@ -288,7 +274,6 @@
                 </div>
 
                 <div class="contact-grid">
-                    <!-- Info -->
                     <div class="contact-info reveal" style="--d: 100ms">
                         <h3>Información</h3>
 
@@ -335,11 +320,9 @@
                         </div>
                     </div>
 
-                    <!-- Form -->
                     <div class="contact-form-wrapper reveal" style="--d: 180ms" ref="wrapperRef">
                         <div class="form-head">
                             <h3>Envíame un mensaje</h3>
-                            <!-- Buzón: destino del avión de papel -->
                             <span class="inbox" ref="inboxRef" aria-hidden="true">
                                 <svg viewBox="0 0 30 24" width="30" height="24">
                                     <rect class="inbox-body" x="2.5" y="5.5" width="25" height="16.5" rx="3" />
@@ -353,7 +336,6 @@
                         </div>
 
                         <Transition name="swap" mode="out-in" @enter="onSwapEnter">
-                        <!-- ── Enviado ── -->
                         <div v-if="status === 'sent'" class="form-success" key="sent">
                             <p class="success-title">¡Mensaje enviado!</p>
                             <p class="success-sub">Gracias por escribir. Te responderé lo antes posible.</p>
@@ -363,7 +345,6 @@
                             </button>
                         </div>
 
-                        <!-- ── Formulario ── -->
                         <form v-else class="contact-form" key="form" @submit.prevent="handleSubmit" novalidate>
                             <div class="form-row">
                                 <div class="form-field">
@@ -384,7 +365,6 @@
                                 <textarea v-model="form.message" name="message" id="message" rows="3" required :disabled="status === 'sending'"></textarea>
                             </div>
 
-                            <!-- Error banner -->
                             <div v-if="status === 'error'" class="form-error">
                                 <AlertTriangle :size="14" :stroke-width="2" />
                                 {{ errorMsg }}
@@ -397,7 +377,7 @@
                         </form>
                         </Transition>
 
-                        <!-- Capa del vuelo (coordenadas en px relativas a la tarjeta) -->
+                        <!-- Capa del vuelo: coordenadas en px relativas a la tarjeta -->
                         <svg class="flight" aria-hidden="true">
                             <defs>
                                 <mask id="trail-reveal" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="6000" height="6000">
@@ -441,7 +421,7 @@
 
     @media (max-width: 639px) {
         .contact {
-            padding-top: 4rem; /* deja libre la zona del botón flotante */
+            padding-top: 4rem; /* espacio para el botón flotante */
             padding-bottom: 4.5rem;
         }
 
@@ -525,7 +505,6 @@
         gap: 1rem;
     }
 
-    /* ── Buzón ── */
     .inbox {
         display: inline-flex;
         color: var(--text-muted);
@@ -559,7 +538,6 @@
         stroke-linejoin: round;
     }
 
-    /* ── Capa de vuelo ── */
     .flight {
         position: absolute;
         inset: 0;
@@ -585,7 +563,6 @@
         stroke-linejoin: round;
     }
 
-    /* ── Cambio formulario ↔ enviado ── */
     .swap-enter-active,
     .swap-leave-active {
         transition: opacity 0.3s ease, transform 0.3s ease;
@@ -763,7 +740,6 @@
         pointer-events: none;
     }
 
-    /* ── Success state ── */
     .form-success {
         display: flex;
         flex-direction: column;
@@ -793,7 +769,6 @@
         margin-top: 0.5rem;
     }
 
-    /* ── Error banner ── */
     .form-error {
         display: flex;
         align-items: center;
@@ -832,7 +807,7 @@
         }
     }
 
-    /* Pantallas de escritorio bajas: compactar para evitar scroll */
+    /* Pantallas bajas: compactar para evitar scroll */
     @media (min-width: 640px) and (max-height: 820px) {
         .contact { padding-top: 4.6rem; padding-bottom: 1rem; }
         .contact-container { gap: 1rem; }

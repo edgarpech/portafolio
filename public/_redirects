@@ -1,1 +1,5 @@
-/*    /index.html   200
+# Solo las rutas de la app sirven index.html; lo demás responde 404.html
+/cv          /sobre-mi    301
+/sobre-mi    /index.html  200
+/proyectos   /index.html  200
+/contacto    /index.html  200

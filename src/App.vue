@@ -5,8 +5,7 @@
     import Footer from './components/Footer.vue';
     import Backdrop from './components/Backdrop.vue';
 
-    // El scroll vive en .scroll-area (no en window), así que el
-    // scrollBehavior del router no aplica: reseteamos aquí al cambiar de ruta.
+    // El scroll vive en .scroll-area, no en window: se resetea aquí al cambiar de ruta.
     const route = useRoute();
     const scrollArea = ref(null);
     watch(() => route.path, () => {
@@ -47,7 +46,6 @@
         scroll-behavior: smooth;
     }
 
-    /* Page transitions */
     .page-enter-active,
     .page-leave-active {
         transition: opacity 0.3s ease, transform 0.3s ease;

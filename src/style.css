@@ -2,14 +2,8 @@
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/jetbrains-mono";
 
-/* ============================================
-   DESIGN TOKENS
-   Paleta cálida: tinta + hueso + terracota.
-   Para cambiar el acento basta con editar
-   --accent y --accent-rgb.
-============================================ */
+/* Para cambiar el acento basta con editar --accent y --accent-rgb. */
 :root {
-    /* Superficies */
     --bg-base: #0f0e0c;
     --bg-rgb: 15 14 12;
     --bg-surface: #171512;
@@ -18,25 +12,20 @@
     --border-subtle: rgba(242, 238, 232, 0.07);
     --border-soft: rgba(242, 238, 232, 0.12);
 
-    /* Texto (todos ≥ 4.5:1 sobre --bg-base) */
+    /* Contraste ≥ 4.5:1 sobre --bg-base */
     --text-primary: #f2eee8;
     --text-secondary: #b8b1a6;
     --text-muted: #948d82;
 
-    /* Acento único: terracota */
     --accent: #e2774b;
     --accent-rgb: 226 119 75;
     --accent-soft: rgb(var(--accent-rgb) / 0.12);
     --on-accent: #1a0f0a;
 
-    /* Tipografía */
     --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
 }
 
-/* ============================================
-   BASE
-============================================ */
 *, *::before, *::after {
     box-sizing: border-box;
 }
@@ -61,7 +50,6 @@ html, body {
     outline-offset: 2px;
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -77,9 +65,6 @@ html, body {
     background: rgba(242, 238, 232, 0.15);
 }
 
-/* ============================================
-   LAYOUT UTILITIES
-============================================ */
 .page-content {
     flex: 1;
     display: flex;
@@ -93,9 +78,6 @@ html, body {
     z-index: 1;
 }
 
-/* ============================================
-   TYPOGRAPHY HELPERS
-============================================ */
 .font-mono {
     font-family: var(--font-mono);
 }
@@ -108,9 +90,6 @@ html, body {
     color: var(--accent);
 }
 
-/* ============================================
-   COMPONENTS
-============================================ */
 .btn-primary {
     display: inline-flex;
     align-items: center;

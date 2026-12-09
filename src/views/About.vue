@@ -39,7 +39,6 @@
     const triggerSplash = (i) => {
         if (splashTimer) clearTimeout(splashTimer);
         activeSplash.value = null;
-        // next tick via rAF to restart animation cleanly
         requestAnimationFrame(() => {
             activeSplash.value = i;
             splashTimer = setTimeout(() => {
@@ -49,7 +48,6 @@
         });
     };
 
-    // CV flip card
     const isFlipped = ref(false);
     const isPdfOpen = ref(false);
     const flipCard = ref(null);
@@ -64,7 +62,6 @@
             duration: 1,
             ease: 'power3.inOut'
         });
-        // Subtle scale pulse mid-flip for tactile feel
         gsap.fromTo(flipCard.value,
             { scale: 1 },
             { scale: 0.95, duration: 0.5, yoyo: true, repeat: 1, ease: 'sine.inOut' }
@@ -87,7 +84,6 @@
     onMounted(() => {
         document.addEventListener('keydown', handleEsc);
         nextTick(() => {
-            // Animate front-face content sliding in
             if (docPaper.value) {
                 gsap.from(docPaper.value.querySelectorAll('.doc-summary-row'), {
                     x: -16,
@@ -119,7 +115,6 @@
     <div class="page-content">
         <section class="about">
             <div class="about-container">
-                <!-- Header (centered, en sintonía con Projects/Contact) -->
                 <span class="eyebrow about-eyebrow reveal" style="--d: 0ms">Sobre mí</span>
 
                 <div class="about-intro reveal" style="--d: 40ms">
@@ -133,7 +128,6 @@
                     </div>
                 </div>
 
-                <!-- Tech Stack -->
                 <div class="about-section about-stack reveal" style="--d: 120ms">
                     <div class="section-head">
                         <span class="eyebrow">Stack tecnológico</span>
@@ -161,7 +155,6 @@
                     </div>
                 </div>
 
-                <!-- CV interactive card (replaces Experience + Objectives) -->
                 <div class="about-section about-cv reveal" style="--d: 220ms">
                     <div class="section-head">
                         <span class="eyebrow">Currículum</span>
@@ -175,7 +168,6 @@
                             :aria-pressed="isFlipped"
                             aria-label="Vista previa interactiva del CV"
                             @click="toggleFlip">
-                            <!-- Front: dark resume preview with experience + goals -->
                             <div class="flip-face flip-front">
                                 <div class="doc-paper" ref="docPaper">
                                     <div class="doc-header">
@@ -217,7 +209,6 @@
                                     </div>
                                 </div>
                             </div>
-                            <!-- Back: actions -->
                             <div class="flip-face flip-back">
                                 <div class="back-content" ref="backContent">
                                     <div class="back-icon">
@@ -243,7 +234,6 @@
             </div>
         </section>
 
-        <!-- PDF Modal -->
         <Teleport to="body">
             <Transition name="pdf">
                 <div v-if="isPdfOpen" class="pdf-overlay" @click.self="closePdf">
@@ -308,7 +298,7 @@
 
     @media (max-width: 639px) {
         .about {
-            padding-top: 4rem; /* deja libre la zona del botón flotante */
+            padding-top: 4rem; /* espacio para el botón flotante */
             padding-bottom: 4.5rem;
         }
 
@@ -566,14 +556,11 @@
         }
     }
 
-    /* ============================================
-       CV FLIP CARD
-    ============================================ */
     .flip-scene {
         perspective: 1600px;
         width: 100%;
         max-width: 20rem;
-        margin: 0; /* left-aligned like the stack section */
+        margin: 0;
     }
 
     .flip-card {
@@ -591,10 +578,7 @@
         will-change: transform;
     }
 
-    /* IMPORTANT: no overflow:hidden here — it would flatten the 3D context
-       and break backface-visibility (would mirror the front instead of
-       showing the back). Border-radius lives on the inner .doc-paper /
-       .back-content nodes. */
+    /* Sin overflow:hidden: aplanaría el 3D y se vería el frente en espejo */
     .flip-face {
         position: absolute;
         inset: 0;
@@ -607,7 +591,6 @@
         transform: rotateY(180deg);
     }
 
-    /* Front: dark themed resume preview */
     .doc-paper {
         position: relative;
         width: 100%;
@@ -720,7 +703,6 @@
         border-top: 1px dashed var(--border-subtle);
     }
 
-    /* Back: action panel */
     .flip-back .back-content {
         height: 100%;
         background:
@@ -786,9 +768,6 @@
         gap: 0.4rem;
     }
 
-    /* ============================================
-       PDF MODAL
-    ============================================ */
     .pdf-overlay {
         position: fixed;
         inset: 0;
@@ -905,10 +884,7 @@
         transform: translateY(20px) scale(0.96);
     }
 
-    /* ============================================
-       ESCRITORIO: todo en una pantalla, sin scroll
-       Encabezado horizontal + stack | CV en dos columnas
-    ============================================ */
+    /* Escritorio: stack y CV en dos columnas para evitar scroll */
     @media (min-width: 1024px) {
         .about-container {
             display: grid;
@@ -928,7 +904,6 @@
             margin-bottom: -0.5rem;
         }
 
-        /* Bloque foto + nombre centrado bajo el eyebrow, igual que en las demás secciones */
         .about-intro {
             grid-area: intro;
             flex-direction: row;

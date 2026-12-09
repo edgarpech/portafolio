@@ -6,7 +6,7 @@
   NODE_VERSION = "20"
   NPM_FLAGS = "--version"   # evita que Netlify lance `npm install`
 
-# Cabeceras de seguridad (PageSpeed → Recomendaciones)
+# Cabeceras de seguridad
 [[headers]]
   for = "/*"
   [headers.values]
@@ -17,7 +17,7 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
 
-# Los assets de Vite llevan hash en el nombre: se pueden cachear para siempre
+# Los assets llevan hash en el nombre: caché permanente
 [[headers]]
   for = "/assets/*"
   [headers.values]
