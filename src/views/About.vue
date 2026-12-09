@@ -1,28 +1,28 @@
 <script setup>
     import { ref, onMounted, onUnmounted, nextTick } from 'vue';
     import { gsap } from 'gsap';
-    import { FileText, Download, Eye, X, Sparkles, Briefcase, Target } from 'lucide-vue-next';
+    import { FileText, Download, Eye, X, RotateCw, Briefcase, Target } from 'lucide-vue-next';
 
     const techStack = [
         { name: 'Laravel', logo: '/logos/laravel.webp', years: 2 },
-        { name: 'Yii', logo: '/logos/yii.webp', years: 1 },
+        { name: 'Yii', logo: '/logos/yii.webp', years: 1.5 },
         { name: 'Livewire', logo: '/logos/livewire.webp', years: 1 },
         { name: 'Vue.js', logo: '/logos/vuejs.webp', years: 1 },
         { name: 'JavaScript', logo: '/logos/javascript.webp', years: 3 },
-        { name: 'Flutter / Dart', logo: '/logos/flutter.svg', years: 0.5 },
+        { name: 'Flutter / Dart', logo: '/logos/flutter.svg', years: 1 },
         { name: 'Tailwind CSS', logo: '/logos/tailwindcss.webp', years: 2 },
         { name: 'Bootstrap', logo: '/logos/bootstrap.webp', years: 3 },
         { name: 'HTML5', logo: '/logos/html.webp', years: 3 },
         { name: 'CSS3', logo: '/logos/css.webp', years: 3 },
         { name: 'MySQL', logo: '/logos/mysql.webp', years: 2 },
-        { name: 'PostgreSQL', logo: '/logos/postgresql.webp', years: 1 },
+        { name: 'PostgreSQL', logo: '/logos/postgresql.webp', years: 1.5 },
         { name: 'SQL Server', logo: '/logos/sqlserver.webp', years: 1 },
         { name: 'API REST', logo: '/logos/restapi.webp', years: 2 },
         { name: 'Composer', logo: '/logos/composer.webp', years: 3 },
         { name: 'Git', logo: '/logos/git.webp', years: 3 },
         { name: 'GitHub', logo: '/logos/github.webp', years: 3 },
         { name: 'Bitbucket', logo: '/logos/bitbucket.webp', years: 1.5 },
-        { name: 'DigitalOcean', logo: '/logos/digitalocean.svg', years: 0.5 },
+        { name: 'DigitalOcean', logo: '/logos/digitalocean.svg', years: 1 },
         { name: 'Jira', logo: '/logos/jira.webp', years: 3 },
         { name: 'Figma', logo: '/logos/figma.webp', years: 0.5 }
     ];
@@ -120,22 +120,24 @@
         <section class="about">
             <div class="about-container">
                 <!-- Header (centered, en sintonía con Projects/Contact) -->
-                <div class="about-intro reveal" style="--d: 0ms">
-                    <span class="eyebrow">Sobre mí</span>
+                <span class="eyebrow about-eyebrow reveal" style="--d: 0ms">Sobre mí</span>
+
+                <div class="about-intro reveal" style="--d: 40ms">
                     <div class="profile-wrapper">
-                        <img src="/images/perfil.webp" alt="Edgar Pech" class="profile-img" />
+                        <img src="/images/perfil.webp" alt="Edgar Pech" class="profile-img" width="80" height="80" />
                     </div>
-                    <h1 class="about-title">Edgar Pech</h1>
-                    <p class="role">Ingeniero en Sistemas Computacionales</p>
-                    <p class="muted">+2.5 años de experiencia en desarrollo web Full Stack</p>
+                    <div class="intro-text">
+                        <h1 class="about-title">Edgar Pech</h1>
+                        <p class="role">Ingeniero en Sistemas Computacionales</p>
+                        <p class="muted">+3 años de experiencia en desarrollo web Full Stack</p>
+                    </div>
                 </div>
 
                 <!-- Tech Stack -->
-                <div class="about-section reveal" style="--d: 120ms">
+                <div class="about-section about-stack reveal" style="--d: 120ms">
                     <div class="section-head">
                         <span class="eyebrow">Stack tecnológico</span>
                         <span class="section-hint">
-                            <span class="hint-dot"></span>
                             Toca cada tecnología para ver mis años de experiencia
                         </span>
                     </div>
@@ -150,7 +152,6 @@
                             @click="triggerSplash(i)">
                             <img :src="tech.logo" :alt="tech.name" />
                             <span>{{ tech.name }}</span>
-                            <span class="pill-indicator" aria-hidden="true"></span>
                             <Transition name="splash">
                                 <span v-if="activeSplash === i" class="tech-splash" aria-live="polite">
                                     {{ formatYears(tech.years) }}
@@ -161,7 +162,7 @@
                 </div>
 
                 <!-- CV interactive card (replaces Experience + Objectives) -->
-                <div class="about-section reveal" style="--d: 220ms">
+                <div class="about-section about-cv reveal" style="--d: 220ms">
                     <div class="section-head">
                         <span class="eyebrow">Currículum</span>
                     </div>
@@ -178,10 +179,7 @@
                             <div class="flip-face flip-front">
                                 <div class="doc-paper" ref="docPaper">
                                     <div class="doc-header">
-                                        <span class="doc-eyebrow">
-                                            <span class="doc-eyebrow-dot"></span>
-                                            Resumen
-                                        </span>
+                                        <span class="doc-eyebrow">Resumen</span>
                                         <div class="doc-badge">
                                             <FileText :size="12" :stroke-width="2" />
                                             <span>CV</span>
@@ -196,7 +194,7 @@
                                             <div class="doc-summary-text">
                                                 <span class="doc-summary-label">Experiencia</span>
                                                 <p class="doc-summary-value">
-                                                    +2.5 años desarrollando soluciones Full Stack con Laravel, Vue y MySQL en sistemas administrativos, APIs y módulos en producción.
+                                                    +3 años desarrollando soluciones Full Stack con Laravel, Vue y MySQL en sistemas administrativos, APIs y módulos en producción.
                                                 </p>
                                             </div>
                                         </div>
@@ -214,7 +212,7 @@
                                     </div>
 
                                     <div class="doc-footer">
-                                        <Sparkles :size="12" :stroke-width="2" />
+                                        <RotateCw :size="12" :stroke-width="2" />
                                         <span>Toca para girar y abrir el PDF</span>
                                     </div>
                                 </div>
@@ -228,7 +226,7 @@
                                     <h3>Mi CV completo</h3>
                                     <p>Experiencia, formación, stack técnico y proyectos en un PDF actualizado.</p>
                                     <div class="back-actions" @click.stop>
-                                        <button type="button" class="btn-neon" @click="openPdf">
+                                        <button type="button" class="btn-primary" @click="openPdf">
                                             <Eye :size="14" :stroke-width="2" />
                                             Abrir CV
                                         </button>
@@ -310,7 +308,7 @@
 
     @media (max-width: 639px) {
         .about {
-            padding-top: 1.5rem;
+            padding-top: 4rem; /* deja libre la zona del botón flotante */
             padding-bottom: 4.5rem;
         }
 
@@ -336,6 +334,18 @@
         flex-direction: column;
         align-items: center;
         text-align: center;
+        gap: 0.5rem;
+    }
+
+    .about-eyebrow {
+        align-self: center;
+        margin-bottom: -1rem;
+    }
+
+    .intro-text {
+        display: flex;
+        flex-direction: column;
+        align-items: inherit;
         gap: 0.2rem;
     }
 
@@ -350,7 +360,7 @@
         position: relative;
         padding: 2px;
         border-radius: 50%;
-        background: linear-gradient(135deg, var(--neon-lime), rgba(255, 255, 255, 0.2));
+        background: var(--border-soft);
     }
 
     .profile-img {
@@ -363,7 +373,7 @@
     }
 
     .role {
-        color: var(--neon-lime);
+        color: var(--accent);
         font-family: var(--font-mono);
         font-size: 0.8125rem;
         margin: 0;
@@ -402,47 +412,13 @@
         letter-spacing: 0.01em;
     }
 
-    .hint-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--neon-lime);
-        box-shadow: 0 0 0 0 rgba(163, 230, 53, 0.6);
-        animation: hintPulse 2s ease-out infinite;
-    }
-
-    @keyframes hintPulse {
-        0% { box-shadow: 0 0 0 0 rgba(163, 230, 53, 0.55); }
-        70% { box-shadow: 0 0 0 8px rgba(163, 230, 53, 0); }
-        100% { box-shadow: 0 0 0 0 rgba(163, 230, 53, 0); }
-    }
-
-    .pill-indicator {
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background: var(--neon-lime);
-        opacity: 0.55;
-        margin-left: 0.15rem;
-        transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
-    .tech-pill:hover .pill-indicator {
-        opacity: 1;
-        transform: scale(1.3);
-    }
-
-    .tech-pill.is-active .pill-indicator {
-        opacity: 0;
-    }
-
     .tech-pill.is-hint {
         animation: pillNudge 2.6s ease-in-out 1.2s 2;
     }
 
     @keyframes pillNudge {
         0%, 70%, 100% { transform: translateY(0); border-color: var(--border-subtle); }
-        80% { transform: translateY(-3px); border-color: rgba(163, 230, 53, 0.5); }
+        80% { transform: translateY(-3px); border-color: rgb(var(--accent-rgb) / 0.5); }
         90% { transform: translateY(0); }
     }
 
@@ -462,22 +438,20 @@
         border: 1px solid var(--border-subtle);
         border-radius: 0.625rem;
         transition: all 0.25s ease;
-        backdrop-filter: blur(8px);
         cursor: pointer;
         font: inherit;
         color: inherit;
     }
 
     .tech-pill:hover {
-        border-color: rgba(163, 230, 53, 0.3);
+        border-color: rgb(var(--accent-rgb) / 0.3);
         transform: translateY(-2px);
-        background: rgba(163, 230, 53, 0.04);
+        background: rgb(var(--accent-rgb) / 0.04);
     }
 
     .tech-pill.is-active {
-        border-color: rgba(163, 230, 53, 0.6);
-        background: rgba(163, 230, 53, 0.08);
-        box-shadow: 0 0 20px rgba(163, 230, 53, 0.2);
+        border-color: rgb(var(--accent-rgb) / 0.6);
+        background: rgb(var(--accent-rgb) / 0.08);
     }
 
     .tech-splash {
@@ -485,8 +459,8 @@
         bottom: calc(100% + 0.5rem);
         left: 50%;
         transform: translateX(-50%);
-        background: rgba(19, 19, 26, 0.95);
-        color: var(--neon-lime);
+        background: rgb(var(--surface-rgb) / 0.95);
+        color: var(--accent);
         font-family: var(--font-mono);
         font-size: 0.6875rem;
         font-weight: 600;
@@ -495,8 +469,8 @@
         border-radius: 0.5rem;
         white-space: nowrap;
         pointer-events: none;
-        border: 1px solid rgba(163, 230, 53, 0.35);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 16px rgba(163, 230, 53, 0.15);
+        border: 1px solid rgb(var(--accent-rgb) / 0.35);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
         backdrop-filter: blur(10px);
         z-index: 5;
     }
@@ -508,7 +482,7 @@
         left: 50%;
         transform: translateX(-50%);
         border: 5px solid transparent;
-        border-top-color: rgba(19, 19, 26, 0.95);
+        border-top-color: rgb(var(--surface-rgb) / 0.95);
         margin-top: -1px;
     }
 
@@ -519,7 +493,7 @@
         left: 50%;
         transform: translateX(-50%);
         border: 6px solid transparent;
-        border-top-color: rgba(163, 230, 53, 0.35);
+        border-top-color: rgb(var(--accent-rgb) / 0.35);
     }
 
     .splash-enter-active {
@@ -565,17 +539,6 @@
         font-weight: 500;
     }
 
-    .glass-card p {
-        color: var(--text-secondary);
-        line-height: 1.5;
-        font-size: 0.9rem;
-        margin: 0;
-    }
-
-    .glass-card p + p {
-        margin-top: 0.875rem;
-    }
-
     @media (min-width: 640px) {
         .about {
             padding: 5rem 1.5rem 2.5rem;
@@ -611,11 +574,6 @@
         width: 100%;
         max-width: 20rem;
         margin: 0; /* left-aligned like the stack section */
-        transition: filter 0.2s ease;
-    }
-
-    .flip-scene:hover {
-        filter: drop-shadow(0 0 10px rgba(163, 230, 53, 0.25));
     }
 
     .flip-card {
@@ -655,9 +613,7 @@
         width: 100%;
         height: 100%;
         background:
-            radial-gradient(120% 80% at 0% 0%, rgba(163, 230, 53, 0.10), transparent 55%),
-            radial-gradient(120% 80% at 100% 100%, rgba(255, 255, 255, 0.04), transparent 55%),
-            linear-gradient(160deg, rgba(22, 22, 24, 0.96) 0%, rgba(13, 13, 15, 0.96) 100%);
+            var(--bg-surface);
         color: var(--text-primary);
         padding: 1.1rem 1.1rem 0.9rem;
         display: flex;
@@ -687,23 +643,15 @@
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.12em;
-        color: var(--neon-lime);
-    }
-
-    .doc-eyebrow-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--neon-lime);
-        box-shadow: 0 0 10px var(--neon-lime);
+        color: var(--accent);
     }
 
     .doc-badge {
         display: inline-flex;
         align-items: center;
         gap: 0.3rem;
-        background: var(--neon-lime);
-        color: #0a0a0f;
+        background: var(--accent);
+        color: var(--on-accent);
         padding: 0.22rem 0.5rem;
         border-radius: 0.4rem;
         font-family: var(--font-mono);
@@ -730,9 +678,9 @@
         width: 1.85rem;
         height: 1.85rem;
         border-radius: 0.5rem;
-        background: rgba(163, 230, 53, 0.1);
-        border: 1px solid rgba(163, 230, 53, 0.25);
-        color: var(--neon-lime);
+        background: rgb(var(--accent-rgb) / 0.1);
+        border: 1px solid rgb(var(--accent-rgb) / 0.25);
+        color: var(--accent);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -776,9 +724,8 @@
     .flip-back .back-content {
         height: 100%;
         background:
-            radial-gradient(circle at 50% 0%, rgba(163, 230, 53, 0.18), transparent 60%),
-            linear-gradient(160deg, rgba(19, 19, 26, 0.96), rgba(10, 10, 15, 0.96));
-        border: 1px solid rgba(163, 230, 53, 0.3);
+            var(--bg-surface);
+        border: 1px solid rgb(var(--accent-rgb) / 0.3);
         border-radius: 1rem;
         padding: 1.25rem 1.1rem;
         display: flex;
@@ -787,7 +734,7 @@
         justify-content: center;
         text-align: center;
         gap: 0.65rem;
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 50px rgba(163, 230, 53, 0.06);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
         backface-visibility: hidden;
         -webkit-backface-visibility: hidden;
     }
@@ -799,9 +746,9 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: rgba(163, 230, 53, 0.12);
-        color: var(--neon-lime);
-        border: 1px solid rgba(163, 230, 53, 0.3);
+        background: rgb(var(--accent-rgb) / 0.12);
+        color: var(--accent);
+        border: 1px solid rgb(var(--accent-rgb) / 0.3);
     }
 
     .back-content h3 {
@@ -828,9 +775,9 @@
         margin-top: 0.5rem;
     }
 
-    .back-actions :deep(.btn-neon),
+    .back-actions :deep(.btn-primary),
     .back-actions :deep(.btn-ghost),
-    .back-actions .btn-neon,
+    .back-actions .btn-primary,
     .back-actions .btn-ghost {
         width: 100%;
         justify-content: center;
@@ -879,7 +826,7 @@
         align-items: center;
         justify-content: space-between;
         padding: 0.75rem 1rem;
-        background: rgba(10, 10, 15, 0.6);
+        background: rgb(var(--bg-rgb) / 0.6);
         border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -887,7 +834,7 @@
         display: inline-flex;
         align-items: center;
         gap: 0.5rem;
-        color: var(--neon-lime);
+        color: var(--accent);
         font-family: var(--font-mono);
         font-size: 0.8125rem;
         font-weight: 600;
@@ -913,9 +860,9 @@
     }
 
     .pdf-btn:hover {
-        background: rgba(163, 230, 53, 0.1);
-        color: var(--neon-lime);
-        border-color: rgba(163, 230, 53, 0.3);
+        background: rgb(var(--accent-rgb) / 0.1);
+        color: var(--accent);
+        border-color: rgb(var(--accent-rgb) / 0.3);
     }
 
     .pdf-close:hover {
@@ -956,5 +903,63 @@
     .pdf-leave-to .pdf-modal {
         opacity: 0;
         transform: translateY(20px) scale(0.96);
+    }
+
+    /* ============================================
+       ESCRITORIO: todo en una pantalla, sin scroll
+       Encabezado horizontal + stack | CV en dos columnas
+    ============================================ */
+    @media (min-width: 1024px) {
+        .about-container {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 19rem;
+            grid-template-areas:
+                "eyebrow eyebrow"
+                "intro intro"
+                "stack cv";
+            column-gap: 2.5rem;
+            row-gap: 1.25rem;
+            align-items: start;
+        }
+
+        .about-eyebrow {
+            grid-area: eyebrow;
+            justify-self: center;
+            margin-bottom: -0.5rem;
+        }
+
+        /* Bloque foto + nombre centrado bajo el eyebrow, igual que en las demás secciones */
+        .about-intro {
+            grid-area: intro;
+            flex-direction: row;
+            justify-content: center;
+            text-align: left;
+            gap: 1.25rem;
+        }
+
+        .about-eyebrow {
+        align-self: center;
+        margin-bottom: -1rem;
+    }
+
+    .intro-text {
+            align-items: flex-start;
+        }
+
+        .about-stack { grid-area: stack; }
+        .about-cv { grid-area: cv; }
+
+        .profile-img {
+            width: 5rem;
+            height: 5rem;
+        }
+
+        .flip-scene {
+            max-width: none;
+        }
+
+        .flip-card {
+            max-height: 20rem;
+        }
     }
 </style>

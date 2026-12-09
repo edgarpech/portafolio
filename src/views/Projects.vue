@@ -8,6 +8,7 @@
         {
             title: "Construcciones Luna",
             image: "/logos/projects/construccionesluna.webp",
+            imageBg: "light", // logo con texto oscuro
             url: "https://construccionesluna.netlify.app/",
             description: "Sitio web personalizado para un ingeniero eléctrico, especializado en diseño y construcción.",
             workType: "Freelance",
@@ -20,27 +21,9 @@
                 { logo: "/logos/tailwindcss.webp", name: "Tailwind CSS" }
             ]
         },
-        // {
-        //     title: "Simulador SkyCapital",
-        //     image: "/logos/projects/simulacion.webp",
-        //     url: "https://cotiza.skycapital.mx/simulador",
-        //     description: "Plataforma de simulación de inversiones con cálculo de rendimientos y generación de reportes PDF.",
-        //     workType: "Netlancers (empresa anterior)",
-        //     client: "SkyCapital (cliente de Netlancers)",
-        //     tech: [
-        //         { logo: "/logos/html.webp", name: "HTML" },
-        //         { logo: "/logos/css.webp", name: "CSS" },
-        //         { logo: "/logos/javascript.webp", name: "JavaScript" },
-        //         { logo: "/logos/php.webp", name: "PHP" },
-        //         { logo: "/logos/mysql.webp", name: "MySQL" },
-        //         { logo: "/logos/bootstrap.webp", name: "Bootstrap" },
-        //         { logo: "/logos/laravel.webp", name: "Laravel" },
-        //         { logo: "/logos/livewire.webp", name: "Livewire" }
-        //     ]
-        // },
         {
             title: "Tendejón Azael",
-            image: "/logos/projects/tendejonazael.webp",
+            image: "/logos/projects/tendejonazael.svg",
             url: "https://tendejonazael.com.mx",
             description: "Sitio web para tienda de abarrotes con catálogo de productos y panel de administración, sincronizando productos diariamente con el sistema de punto de venta Eleventa.",
             workType: "Freelance",
@@ -95,9 +78,14 @@
                     <article v-for="(project, index) in projects" :key="index"
                              class="project-card reveal"
                              :style="{ '--d': `${120 + index * 100}ms` }"
-                             @click="openProject(index)">
-                        <div class="project-image">
-                            <img :src="project.image" :alt="project.title" />
+                             tabindex="0"
+                             role="button"
+                             :aria-label="`Ver detalles de ${project.title}`"
+                             @click="openProject(index)"
+                             @keydown.enter.prevent="openProject(index)"
+                             @keydown.space.prevent="openProject(index)">
+                        <div class="project-image" :class="{ 'is-light': project.imageBg === 'light' }">
+                            <img :src="project.image" :alt="project.title" decoding="async" width="320" height="176" />
                             <div class="project-overlay">
                                 <span class="project-cta">
                                     Ver detalles
@@ -133,7 +121,7 @@
                         <X :size="18" :stroke-width="2" />
                     </button>
 
-                    <div class="modal-image">
+                    <div class="modal-image" :class="{ 'is-light': projects[selectedProject].imageBg === 'light' }">
                         <img :src="projects[selectedProject].image" :alt="projects[selectedProject].title" />
                     </div>
 
@@ -167,7 +155,7 @@
                            :href="projects[selectedProject].url"
                            target="_blank"
                            rel="noopener noreferrer"
-                           class="btn-neon">
+                           class="btn-primary">
                             Visitar sitio
                             <ExternalLink :size="14" :stroke-width="2" />
                         </a>
@@ -215,7 +203,7 @@
 
     @media (max-width: 639px) {
         .projects {
-            padding-top: 1.5rem;
+            padding-top: 4rem; /* deja libre la zona del botón flotante */
             padding-bottom: 4.5rem;
         }
 
@@ -265,8 +253,7 @@
 
     .project-card {
         cursor: pointer;
-        background: rgba(19, 19, 26, 0.6);
-        backdrop-filter: blur(12px);
+        background: rgb(var(--surface-rgb) / 0.6);
         border: 1px solid var(--border-subtle);
         border-radius: 1rem;
         overflow: hidden;
@@ -276,9 +263,8 @@
     }
 
     .project-card:hover {
-        transform: translateY(-4px);
-        border-color: rgba(163, 230, 53, 0.3);
-        box-shadow: 0 0 32px rgba(163, 230, 53, 0.08);
+        transform: translateY(-3px);
+        border-color: var(--border-soft);
     }
 
     .project-image {
@@ -286,6 +272,11 @@
         height: 11rem;
         background: var(--bg-surface-2);
         overflow: hidden;
+    }
+
+    .project-image.is-light,
+    .modal-image.is-light {
+        background: #ece7df;
     }
 
     .project-image img {
@@ -303,7 +294,7 @@
     .project-overlay {
         position: absolute;
         inset: 0;
-        background: linear-gradient(to top, rgba(10, 10, 15, 0.9), transparent 60%);
+        background: linear-gradient(to top, rgb(var(--bg-rgb) / 0.9), transparent 60%);
         opacity: 0;
         transition: opacity 0.3s ease;
         display: flex;
@@ -320,7 +311,7 @@
         display: inline-flex;
         align-items: center;
         gap: 0.375rem;
-        background: var(--neon-lime);
+        background: var(--accent);
         color: var(--bg-base);
         padding: 0.4rem 0.875rem;
         border-radius: 999px;
@@ -442,9 +433,9 @@
     }
 
     .modal-close:hover {
-        background: var(--neon-lime);
+        background: var(--text-primary);
         color: var(--bg-base);
-        border-color: var(--neon-lime);
+        border-color: var(--text-primary);
     }
 
     .modal-image {
@@ -497,7 +488,7 @@
     }
 
     .meta-value {
-        color: var(--neon-lime);
+        color: var(--text-primary);
         font-size: 0.875rem;
         font-weight: 500;
     }
@@ -531,7 +522,7 @@
     }
 
     .modal-card::-webkit-scrollbar-thumb {
-        background-color: var(--neon-lime);
+        background-color: var(--border-soft);
         border-radius: 3px;
     }
 
@@ -567,7 +558,8 @@
         }
 
         .projects-grid {
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(16rem, 20rem));
+            justify-content: center;
             gap: 1.25rem;
         }
 

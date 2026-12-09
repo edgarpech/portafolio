@@ -1,5 +1,6 @@
 <script setup>
     import { Github, Linkedin, Mail } from 'lucide-vue-next';
+    const year = new Date().getFullYear();
 </script>
 
 <template>
@@ -20,7 +21,7 @@
                     <Mail :size="18" :stroke-width="1.75" />
                 </a>
             </div>
-            <p class="footer-copy">&copy; {{ new Date().getFullYear() }} · Hecho con Vue + GSAP</p>
+            <p class="footer-copy">&copy; {{ year }} · Hecho con Vue + GSAP</p>
         </div>
     </footer>
 </template>
@@ -29,7 +30,7 @@
     .site-footer {
         flex-shrink: 0;
         border-top: 1px solid var(--border-subtle);
-        background: rgba(10, 10, 15, 0.7);
+        background: rgb(var(--bg-rgb) / 0.7);
         backdrop-filter: blur(16px) saturate(160%);
         -webkit-backdrop-filter: blur(16px) saturate(160%);
         padding: 0.65rem 1rem;
@@ -55,10 +56,10 @@
     .footer-logo {
         font-family: var(--font-mono);
         font-weight: 600;
-        color: var(--neon-lime);
+        color: var(--text-primary);
         font-size: 0.875rem;
         padding: 0.25rem 0.5rem;
-        border: 1px solid var(--neon-lime-soft);
+        border: 1px solid var(--border-soft);
         border-radius: 0.375rem;
     }
 
@@ -85,9 +86,8 @@
     }
 
     .footer-socials a:hover {
-        color: var(--neon-lime);
-        border-color: var(--neon-lime);
-        transform: translateY(-2px);
+        color: var(--text-primary);
+        border-color: var(--text-secondary);
     }
 
     .footer-copy {

@@ -1,15 +1,24 @@
 <script setup>
-    import { RouterView } from 'vue-router';
+    import { ref, watch } from 'vue';
+    import { RouterView, useRoute } from 'vue-router';
     import Navbar from './components/Navbar.vue';
     import Footer from './components/Footer.vue';
-    import Aurora from './components/Aurora.vue';
+    import Backdrop from './components/Backdrop.vue';
+
+    // El scroll vive en .scroll-area (no en window), así que el
+    // scrollBehavior del router no aplica: reseteamos aquí al cambiar de ruta.
+    const route = useRoute();
+    const scrollArea = ref(null);
+    watch(() => route.path, () => {
+        scrollArea.value?.scrollTo({ top: 0 });
+    });
 </script>
 
 <template>
-    <Aurora />
+    <Backdrop />
     <Navbar />
     <div class="app-shell">
-        <main class="scroll-area">
+        <main class="scroll-area" ref="scrollArea">
             <RouterView v-slot="{ Component, route }">
                 <transition name="page" mode="out-in">
                     <component :is="Component" :key="route.path" />
@@ -38,20 +47,17 @@
         scroll-behavior: smooth;
     }
 
-    /* Mobile: nav becomes a floating FAB (bottom-right). No top padding needed.
-       Footer stays at the bottom; FAB is positioned above it. */
-
     /* Page transitions */
     .page-enter-active,
     .page-leave-active {
-        transition: opacity 0.35s ease, transform 0.35s ease;
+        transition: opacity 0.3s ease, transform 0.3s ease;
     }
     .page-enter-from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(10px);
     }
     .page-leave-to {
         opacity: 0;
-        transform: translateY(-8px);
+        transform: translateY(-6px);
     }
 </style>

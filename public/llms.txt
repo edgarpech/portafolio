@@ -1,0 +1,16 @@
+# Edgar Pech
+
+> Portafolio de Edgar Pech, Ingeniero en Sistemas Computacionales y desarrollador web Full Stack en Yucatán, México. Más de 3 años construyendo sistemas administrativos, APIs y sitios web con Laravel, Vue.js y MySQL.
+
+## Páginas
+
+- [Inicio](https://edgarpech.netlify.app/): presentación y áreas de trabajo (Backend, Frontend, herramientas).
+- [Sobre mí](https://edgarpech.netlify.app/sobre-mi): stack tecnológico con años de experiencia y CV descargable.
+- [Proyectos](https://edgarpech.netlify.app/proyectos): proyectos freelance seleccionados.
+- [Contacto](https://edgarpech.netlify.app/contacto): formulario y datos de contacto.
+
+## Recursos
+
+- [CV en PDF](https://edgarpech.netlify.app/cv.pdf)
+- [GitHub](https://github.com/edgarpech)
+- [LinkedIn](https://linkedin.com/in/pechedgar)

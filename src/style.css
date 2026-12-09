@@ -1,36 +1,37 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
 
 /* ============================================
    DESIGN TOKENS
+   Paleta cálida: tinta + hueso + terracota.
+   Para cambiar el acento basta con editar
+   --accent y --accent-rgb.
 ============================================ */
 :root {
-    /* Colors */
-    --bg-base: #0a0a0a;
-    --bg-surface: #141416;
-    --bg-surface-2: #1c1c20;
-    --border-subtle: rgba(255, 255, 255, 0.06);
-    --border-soft: rgba(255, 255, 255, 0.1);
+    /* Superficies */
+    --bg-base: #0f0e0c;
+    --bg-rgb: 15 14 12;
+    --bg-surface: #171512;
+    --surface-rgb: 23 21 18;
+    --bg-surface-2: #1f1c18;
+    --border-subtle: rgba(242, 238, 232, 0.07);
+    --border-soft: rgba(242, 238, 232, 0.12);
 
-    --text-primary: #fafafa;
-    --text-secondary: #a1a1aa;
-    --text-muted: #71717a;
+    /* Texto (todos ≥ 4.5:1 sobre --bg-base) */
+    --text-primary: #f2eee8;
+    --text-secondary: #b8b1a6;
+    --text-muted: #948d82;
 
-    /* Single neon accent (lime) */
-    --neon-lime: #a3e635;
-    --neon-lime-soft: rgba(163, 230, 53, 0.12);
+    /* Acento único: terracota */
+    --accent: #e2774b;
+    --accent-rgb: 226 119 75;
+    --accent-soft: rgb(var(--accent-rgb) / 0.12);
+    --on-accent: #1a0f0a;
 
-    /* Legacy aliases — fuchsia tokens now resolve to neutral white
-       so leftover usages become monochrome without breaking. */
-    --neon-fuchsia: #fafafa;
-    --neon-fuchsia-soft: rgba(255, 255, 255, 0.08);
-
-    /* Typography */
-    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
-
-    /* Shadows */
-    --shadow-glow-lime: 0 0 24px rgba(163, 230, 53, 0.18);
-    --shadow-glow-fuchsia: 0 0 24px rgba(255, 255, 255, 0.08);
+    /* Tipografía */
+    --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
 }
 
 /* ============================================
@@ -51,8 +52,13 @@ html, body {
 }
 
 ::selection {
-    background: var(--neon-lime-soft);
-    color: var(--neon-lime);
+    background: rgb(var(--accent-rgb) / 0.25);
+    color: var(--text-primary);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
 /* Custom scrollbar */
@@ -64,11 +70,11 @@ html, body {
     background: var(--bg-base);
 }
 ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(242, 238, 232, 0.08);
     border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(242, 238, 232, 0.15);
 }
 
 /* ============================================
@@ -97,60 +103,15 @@ html, body {
 .eyebrow {
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--neon-lime);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.eyebrow::before {
-    content: '';
-    width: 1.25rem;
-    height: 1px;
-    background: var(--neon-lime);
-}
-
-.heading-display {
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.1;
-}
-
-.text-gradient {
-    background: linear-gradient(135deg, var(--neon-lime) 0%, var(--text-primary) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
+    color: var(--accent);
 }
 
 /* ============================================
    COMPONENTS
 ============================================ */
-.glass-card {
-    background: rgba(255, 255, 255, 0.02);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--border-subtle);
-    border-radius: 1rem;
-    padding: 1.25rem 1.25rem;
-    transition: border-color 0.3s ease, transform 0.3s ease, background 0.3s ease;
-}
-
-@media (min-width: 640px) {
-    .glass-card {
-        padding: 0.5rem 1.6rem;
-    }
-}
-
-.glass-card:hover {
-    border-color: var(--border-soft);
-    background: rgba(255, 255, 255, 0.03);
-}
-
-.btn-neon {
+.btn-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -159,18 +120,18 @@ html, body {
     border-radius: 0.625rem;
     font-weight: 600;
     font-size: 0.875rem;
-    background: var(--neon-lime);
-    color: #0a0a0f;
-    border: 1px solid var(--neon-lime);
-    transition: all 0.25s ease;
+    background: var(--accent);
+    color: var(--on-accent);
+    border: 1px solid var(--accent);
+    transition: background 0.2s ease, transform 0.2s ease;
     cursor: pointer;
     min-height: 2.75rem;
     text-decoration: none;
 }
 
-.btn-neon:hover {
-    box-shadow: var(--shadow-glow-lime);
-    transform: translateY(-2px);
+.btn-primary:hover {
+    background: #ea8a62;
+    transform: translateY(-1px);
 }
 
 .btn-ghost {
@@ -185,37 +146,14 @@ html, body {
     background: transparent;
     color: var(--text-primary);
     border: 1px solid var(--border-soft);
-    transition: all 0.25s ease;
+    transition: border-color 0.2s ease, color 0.2s ease;
     cursor: pointer;
     min-height: 2.75rem;
     text-decoration: none;
 }
 
 .btn-ghost:hover {
-    border-color: var(--neon-lime);
-    color: var(--neon-lime);
-}
-
-/* ============================================
-   ANIMATIONS
-============================================ */
-@keyframes fade-up {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes pulse-soft {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.6; }
-}
-
-@keyframes shimmer {
-    0% { background-position: -200% 0; }
-    100% { background-position: 200% 0; }
-}
-
-.animate-fade-up {
-    animation: fade-up 0.6s ease-out backwards;
+    border-color: var(--text-secondary);
 }
 
 @media (prefers-reduced-motion: reduce) {
